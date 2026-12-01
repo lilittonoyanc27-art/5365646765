@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+:root {
+  --font-display: "Plus Jakarta Sans", "Noto Sans Armenian", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "DM Sans", "Noto Sans Armenian", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-hy: "Noto Sans Armenian", "DM Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --ease-out-fast: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  font-size: 17px;
+}
+
+body {
+  font-family: var(--font-sans);
+  line-height: 1.72;
+  letter-spacing: 0.005em;
+  background-color: #FDBA74;
+  color: #111827;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  text-wrap: balance;
+  letter-spacing: -0.015em;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.font-hy {
+  font-family: var(--font-hy);
+}
+
+/* Interactive click-to-translate element */
+.tr-btn {
+  cursor: pointer;
+  border-radius: 7px;
+  transition: background-color 160ms var(--ease-out-fast), color 160ms var(--ease-out-fast), box-shadow 160ms var(--ease-out-fast);
+  text-align: left;
+  position: relative;
+}
+
+.tr-btn:hover {
+  background-color: #FFF7ED;
+}
+
+.tr-btn:focus-visible {
+  outline: 2px solid #C2410C;
+  outline-offset: 2px;
+}
+
+.tr-btn .tr-es {
+  display: inline;
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: rgba(194, 65, 12, 0.35);
+  text-underline-offset: 5px;
+  transition: text-decoration-color 160ms var(--ease-out-fast);
+}
+
+.tr-btn:hover .tr-es,
+.tr-btn.is-open .tr-es {
+  text-decoration-color: rgba(194, 65, 12, 0.85);
+}
+
+.tr-hy {
+  display: none;
+  font-family: var(--font-hy);
+  font-size: 0.96em;
+  line-height: 1.68;
+  color: #1E3A5F;
+  background-color: #F0F9FF;
+  border: 1px solid #BAE6FD;
+  border-radius: 7px;
+  padding: 0.5rem 0.8rem;
+  margin-top: 0.45rem;
+  font-weight: 500;
+  animation: trReveal 180ms var(--ease-out-fast);
+}
+
+.tr-btn.is-open > .tr-hy,
+.show-all-hy .tr-btn > .tr-hy {
+  display: block;
+}
+
+.tr-inline .tr-hy {
+  margin-top: 0.35rem;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.92em;
+}
+
+@keyframes trReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Answer reveal animation */
+.answer-panel {
+  animation: trReveal 180ms var(--ease-out-fast);
+}
+
+/* Table styling - enlarged and ultra-readable */
+.study-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.study-table th {
+  text-align: left;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #7C2D12;
+  background-color: #FFF7ED;
+  border-bottom: 1px solid #FDBA74;
+  padding: 0.8rem 1rem;
+}
+
+.study-table td {
+  border-bottom: 1px solid #FED7AA;
+  padding: 0.8rem 1rem;
+  vertical-align: top;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #111827;
+}
+
+.study-table tr:last-child td {
+  border-bottom: none;
+}
+
+.study-table tbody tr:hover {
+  background-color: #FFFBF5;
+}
+
+/* Subtle custom scrollbar for TOC */
+.toc-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.toc-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.toc-scroll::-webkit-scrollbar-thumb {
+  background: #FDBA74;
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .tr-hy,
+  .answer-panel {
+    animation: none;
+  }
+}
